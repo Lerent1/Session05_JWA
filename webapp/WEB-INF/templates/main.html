@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang chính</title>
+</head>
+<body>
+
+<h1>QUẢN LÝ NHÀ HÀNG</h1>
+
+<hr>
+
+<!-- ================= BÀI 2 ================= -->
+<div th:if="${mode == 'list'}">
+
+  <h2>Danh sách món ăn</h2>
+
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Tên</th>
+      <th>Giá</th>
+      <th>Trạng thái</th>
+      <th></th>
+    </tr>
+
+    <tr th:each="d : ${dishes}">
+      <td th:text="${d.id}"></td>
+      <td th:text="${d.name}"></td>
+      <td th:text="${d.price}"></td>
+
+      <td>
+        <span th:if="${d.available}">Còn</span>
+        <span th:unless="${d.available}">Hết</span>
+      </td>
+
+      <td>
+        <a th:href="@{/bai3/edit/{id}(id=${d.id})}">
+          Sửa
+        </a>
+      </td>
+    </tr>
+  </table>
+
+</div>
+
+<!-- ================= BÀI 3 ================= -->
+<div th:if="${mode == 'edit'}">
+
+  <h2>Chỉnh sửa</h2>
+
+  <form th:object="${dish}">
+    <input th:field="*{id}" readonly><br>
+    <input th:field="*{name}"><br>
+    <input th:field="*{price}"><br>
+    <input type="checkbox" th:field="*{available}"> Còn hàng<br>
+
+    <button>Lưu</button>
+  </form>
+
+  <br>
+  <a th:href="@{/bai2/dishes}">Quay lại</a>
+
+</div>
+
+</body>
+</html>
